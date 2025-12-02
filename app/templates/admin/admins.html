@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Administradores{% endblock %}
+{% block content %}
+<h2>Gestionar administradores</h2>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="nombre" placeholder="Nombre" required></div>
+  <div class="col-md-4"><input class="form-control" name="nombre_usuario" placeholder="Usuario" required></div>
+  <div class="col-md-4"><input class="form-control" name="correo" placeholder="Correo (opcional)"></div>
+  <div class="col-md-4"><input class="form-control" type="password" name="password" placeholder="Contraseña" required></div>
+  <div class="col-md-12"><button class="btn btn-success">Agregar</button></div>
+</form>
+
+<table class="table table-sm">
+  <thead><tr><th>Nombre</th><th>Usuario</th><th>Correo</th></tr></thead>
+  <tbody>
+  {% for a in admins %}
+    <tr><td>{{ a.nombre }}</td><td>{{ a.nombre_usuario }}</td><td>{{ a.correo }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ publicacion.titulo }}{% endblock %}
+{% block content %}
+<h2>{{ publicacion.titulo }}</h2>
+<p class="text-muted">
+  {{ publicacion.ciudad }} | {{ publicacion.categoria|capitalize }} | {{ publicacion.direccion }}
+</p>
+
+<!-- 👇 CAMBIO: mostrar imagen principal -->
+<div class="mb-3">
+  {% if publicacion.imagen_url %}
+    <img src="{{ url_for('static', filename=publicacion.imagen_url) }}" 
+         class="img-fluid rounded shadow-sm" alt="{{ publicacion.titulo }}">
+  {% else %}
+    <img src="{{ url_for('static', filename='img/placeholder_banner.jpg') }}" 
+         class="img-fluid rounded shadow-sm" alt="Sin imagen">
+  {% endif %}
+</div>
+
+<ul class="list-group mb-3">
+  <li class="list-group-item"><strong>Habitaciones:</strong> {{ publicacion.habitaciones }}</li>
+  <li class="list-group-item"><strong>Baños:</strong> {{ publicacion.banos }}</li>
+  <li class="list-group-item"><strong>Cocina:</strong> {{ 'Sí' if publicacion.cocina else 'No' }}</li>
+  <li class="list-group-item"><strong>Garaje:</strong> {{ 'Sí' if publicacion.garaje else 'No' }}</li>
+  <li class="list-group-item"><strong>Área:</strong> {{ publicacion.area_m2 }} m²</li>
+  <li class="list-group-item"><strong>Precio:</strong> {{ publicacion.precio }} Bs</li>
+  <li class="list-group-item"><strong>Estado:</strong> {{ publicacion.estado }}</li>
+</ul>
+
+<div class="d-flex gap-2 mb-3">
+  {% if publicacion.estado == "disponible" %}
+    <a class="btn btn-success" href="{{ url_for('reservations.create', id=publicacion.id) }}">Reservar</a>
+  {% else %}
+    <span class="badge bg-secondary">{{ publicacion.estado|capitalize }}</span>
+  {% endif %}
+  <a class="btn btn-outline-success" target="_blank" href="https://wa.me/59170000000">Contactar por WhatsApp</a>
+</div>
+
+<p>
+  <strong>Valoración promedio:</strong>
+  {% if publicacion.promedio_puntuacion() > 0 %}
+    {% for i in range(1,6) %}
+      {% if i <= publicacion.promedio_puntuacion()|round(0,'floor') %}
+        ⭐
+      {% else %}
+        ☆
+      {% endif %}
+    {% endfor %}
+    ({{ publicacion.promedio_puntuacion() }}/5)
+  {% else %}
+    Sin reseñas
+  {% endif %}
+</p>
+
+<h3>Reseñas</h3>
+<div class="mt-2">
+  {% for review in publicacion.reseñas %}
+    <div class="border rounded p-2 mb-2">
+      <strong>{{ review.usuario.nombre }}</strong> — {{ review.puntuacion }}/5
+      <div>{{ review.comentario }}</div>
+      <small class="text-muted">{{ review.fecha.strftime('%d/%m/%Y %H:%M') }}</small>
+    </div>
+  {% else %}
+    <p>No hay reseñas aún.</p>
+  {% endfor %}
+</div>
+
+{% if current_user.is_authenticated and current_user.rol == "usuario" %}
+<div class="mt-3">
+  <h4>Deja tu reseña</h4>
+  <form method="post" action="{{ url_for('catalog.add_review', id=publicacion.id) }}" class="d-flex flex-column gap-2" style="max-width:400px;">
+    <textarea class="form-control" name="comentario" placeholder="Escribe tu comentario..." required></textarea>
+    <select class="form-select" name="puntuacion" required>
+      <option value="">Puntuación</option>
+      {% for i in range(1,6) %}
+        <option value="{{ i }}">{{ i }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">Enviar reseña</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

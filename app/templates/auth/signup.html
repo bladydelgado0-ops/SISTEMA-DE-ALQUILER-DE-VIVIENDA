@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Registro{% endblock %}
+{% block content %}
+<h2>Crear cuenta</h2>
+<form method="post" class="d-flex flex-column gap-2" style="max-width:420px;">
+  <input class="form-control" type="text" name="nombre" placeholder="Nombre completo" required>
+  <input class="form-control" type="text" name="ci" placeholder="C.I." required>
+  <input class="form-control" type="text" name="telefono" placeholder="Teléfono">
+  <input class="form-control" type="email" name="correo" placeholder="Correo" required>
+  <input class="form-control" type="text" name="direccion" placeholder="Dirección">
+  <input class="form-control" type="password" name="password" placeholder="Contraseña" required>
+  <button class="btn btn-success">Registrarse</button>
+</form>
+{% endblock %}

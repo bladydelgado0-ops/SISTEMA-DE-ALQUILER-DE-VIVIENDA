@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Crear publicación{% endblock %}
+{% block content %}
+<h2>Nueva publicación</h2>
+
+<!-- 👇 CAMBIO: añadí enctype="multipart/form-data" -->
+<form method="post" enctype="multipart/form-data" class="row g-2">
+  <div class="col-md-6"><input class="form-control" name="titulo" placeholder="Título" required></div>
+  <div class="col-md-6"><input class="form-control" name="ciudad" placeholder="Ciudad" required></div>
+  <div class="col-md-6">
+    <select class="form-select" name="categoria" required>
+      <option value="casa">Casa</option>
+      <option value="departamento">Departamento</option>
+      <option value="residencial">Residencial</option>
+      <option value="hostal">Hostal</option>
+    </select>
+  </div>
+  <div class="col-md-6"><input class="form-control" name="direccion" placeholder="Dirección" required></div>
+  <div class="col-md-6"><input class="form-control" type="number" name="habitaciones" placeholder="Habitaciones"></div>
+  <div class="col-md-6"><input class="form-control" type="number" name="banos" placeholder="Baños"></div>
+  <div class="col-md-6"><input class="form-control" type="number" step="0.1" name="area_m2" placeholder="Área (m²)"></div>
+  <div class="col-md-6"><input class="form-control" type="number" step="0.01" name="precio" placeholder="Precio" required></div>
+  <div class="col-md-6">
+    <label class="form-check">
+      <input class="form-check-input" type="checkbox" name="cocina"> <span class="form-check-label">Cocina</span>
+    </label>
+    <label class="form-check">
+      <input class="form-check-input" type="checkbox" name="garaje"> <span class="form-check-label">Garaje</span>
+    </label>
+  </div>
+  <div class="col-md-6">
+    <select class="form-select" name="estado">
+      <option value="disponible">Disponible</option>
+      <option value="reservada">Reservada</option>
+      <option value="ocupada">Ocupada</option>
+    </select>
+  </div>
+  <div class="col-12"><textarea class="form-control" name="descripcion" placeholder="Descripción" rows="3"></textarea></div>
+
+  <!-- 👇 CAMBIO: nuevo campo para subir imagen -->
+  <div class="col-12">
+    <label for="imagen" class="form-label">Imagen</label>
+    <input class="form-control" type="file" name="imagen" id="imagen" accept=".jpg,.jpeg,.png,.webp">
+  </div>
+
+  <div class="col-12"><button class="btn btn-success">Guardar</button></div>
+</form>
+{% endblock %}

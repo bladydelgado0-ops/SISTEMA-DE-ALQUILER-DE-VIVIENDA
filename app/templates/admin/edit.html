@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Editar publicación{% endblock %}
+{% block content %}
+<h2>Editar publicación</h2>
+
+<!-- 👇 CAMBIO: añadí enctype="multipart/form-data" -->
+<form method="post" enctype="multipart/form-data" class="row g-2">
+  <div class="col-md-6"><input class="form-control" name="titulo" value="{{ pub.titulo }}" required></div>
+  <div class="col-md-6"><input class="form-control" name="ciudad" value="{{ pub.ciudad }}" required></div>
+  <div class="col-md-6">
+    <select class="form-select" name="categoria" required>
+      {% for cat in ["casa","departamento","residencial","hostal"] %}
+        <option value="{{cat}}" {% if pub.categoria==cat %}selected{% endif %}>{{cat|capitalize}}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-6"><input class="form-control" name="direccion" value="{{ pub.direccion }}" required></div>
+  <div class="col-md-6"><input class="form-control" type="number" name="habitaciones" value="{{ pub.habitaciones }}"></div>
+  <div class="col-md-6"><input class="form-control" type="number" name="banos" value="{{ pub.banos }}"></div>
+  <div class="col-md-6"><input class="form-control" type="number" step="0.1" name="area_m2" value="{{ pub.area_m2 }}"></div>
+  <div class="col-md-6"><input class="form-control" type="number" step="0.01" name="precio" value="{{ pub.precio }}" required></div>
+  <div class="col-md-6">
+    <label class="form-check"><input class="form-check-input" type="checkbox" name="cocina" {% if pub.cocina %}checked{% endif %}> <span class="form-check-label">Cocina</span></label>
+    <label class="form-check"><input class="form-check-input" type="checkbox" name="garaje" {% if pub.garaje %}checked{% endif %}> <span class="form-check-label">Garaje</span></label>
+  </div>
+  <div class="col-md-6">
+    <select class="form-select" name="estado">
+      {% for est in ["disponible","reservada","ocupada"] %}
+        <option value="{{est}}" {% if pub.estado==est %}selected{% endif %}>{{est|capitalize}}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12"><textarea class="form-control" name="descripcion" rows="3">{{ pub.descripcion }}</textarea></div>
+
+  <!-- 👇 CAMBIO: mostrar imagen actual -->
+  <div class="col-12">
+    <label class="form-label d-block">Imagen actual</label>
+    {% if pub.imagen_url %}
+      <img src="{{ url_for('static', filename=pub.imagen_url) }}" class="img-fluid mb-2" style="max-height: 200px;" alt="{{ pub.titulo }}">
+    {% else %}
+      <span class="text-muted">Sin imagen</span>
+    {% endif %}
+  </div>
+
+  <!-- 👇 CAMBIO: campo para subir nueva imagen -->
+  <div class="col-12">
+    <label for="imagen" class="form-label">Nueva imagen (opcional)</label>
+    <input class="form-control" type="file" name="imagen" id="imagen" accept=".jpg,.jpeg,.png,.webp">
+    <small class="text-muted">Si subes una nueva imagen, reemplazará la actual.</small>
+  </div>
+
+  <div class="col-12"><button class="btn btn-primary">Actualizar</button></div>
+</form>
+{% endblock %}

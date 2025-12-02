@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<style>
+  .carousel-item img {
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+</style>
+
+  <meta charset="UTF-8">
+  <title>{% block title %}Sistema de Alquiler{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CDN mínimo (puedes cambiar luego a local) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(el => {
+      el.classList.add('fade');
+      setTimeout(() => el.remove(), 500); // se elimina después de desvanecerse
+    });
+  }, 2500); // espera 2.5 segundos antes de empezar a ocultar
+</script>
+
+
+<body class="d-flex flex-column min-vh-100">
+
+  {% if request.path != '/auth/signin' and request.path != '/auth/signup' %}
+    <header class="mb-3">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="{{ url_for('catalog.list') }}">Sistema de Alquiler</a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div id="mainNav" class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.path.startswith('/catalog') %}active{% endif %}" href="{{ url_for('catalog.list') }}">Catálogo</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.path.startswith('/admin') %}active{% endif %}" href="{{ url_for('admin.index') }}">Admin</a>
+              </li>
+            </ul>
+
+            <ul class="navbar-nav">
+              {% if current_user.is_authenticated %}
+                <li class="nav-item">
+                  <span class="navbar-text me-2">Hola, {{ current_user.nombre }}</span>
+                </li>
+                <li class="nav-item">
+                  <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.logout') }}">Salir</a>
+                </li>
+              {% else %}
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path.startswith('/auth/signin') %}active{% endif %}" href="{{ url_for('auth.signin') }}">Login</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path.startswith('/auth/signup') %}active{% endif %}" href="{{ url_for('auth.signup') }}">Registro</a>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <hr>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div>
+        {% for cat, msg in messages %}
+          <div class="alert alert-{{cat}} py-2 my-2">{{ msg }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+      {% endwith %}
+    </header>
+  {% endif %}
+
+  <main class="container py-4">
+    {% block content %}{% endblock %}
+  </main>
+
+{% if request.path != '/auth/signin' and request.path != '/auth/signup' %}
+<footer class="bg-light border-top mt-auto">
+  <div class="container py-3">
+    <div class="row text-center text-md-start align-items-center">
+
+      <div class="col-md-4">
+        <small class="text-muted">
+          Desarrollado por <strong>Bladimir Villca Delgado - Lenny Salas Clavijo - Fernando Huanca Quispe</strong>
+        </small>
+      </div>
+
+      <div class="col-md-4 d-flex justify-content-center">
+        <a href="https://wa.me/59175203656" target="_blank" class="d-flex align-items-center text-decoration-none">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+               alt="WhatsApp" 
+               style="width: 22px; height: 22px;" class="me-2">
+          <small class="text-muted">75203656</small>
+        </a>
+      </div>
+
+      <div class="col-md-4 text-md-end">
+        <small class="text-muted">
+          © UPEA – El Alto, La Paz
+        </small>
+      </div>
+
+    </div>
+  </div>
+</footer>
+{% endif %}
+
+
+  <!-- Bootstrap JS (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
